@@ -5,9 +5,8 @@ The personal portfolio and tools directory are separate static sites.
 | Address | Source and hosting |
 | --- | --- |
 | `naninithin.me` | `index.html`, `css/resume.css`, and `Assets/` on the existing GitHub Pages site |
-| `build.naninithin.me` | `showcase/` on a separate static site |
-| `agentquantix.naninithin.me` and `agentvoca.naninithin.me` | Existing product sites linked from the directory |
-| `agentmilieu.naninithin.me` | Redirect to `build.naninithin.me/agentmilieu/` once attached to the directory host |
+| `build.naninithin.me` | `showcase/` publishes to the separate [Builds repository](https://github.com/NANInithin/build) on GitHub Pages |
+| `agentquantix.naninithin.me`, `agentmilieu.naninithin.me`, and `agentvoca.naninithin.me` | Existing product sites linked from the directory |
 
 ## Preview
 
@@ -18,19 +17,14 @@ for the tools directory. Both sites render without a build step.
 ## Publish the tools directory
 
 The apex uses the existing GitHub Pages branch deployment. Jekyll excludes
-`showcase/` from that build.
+`showcase/` from that build. Commit directory updates here, then publish its
+subtree to the separate Pages repository.
 
-For a separate deployment with the current DNS provider, connect a Cloudflare
-Pages project to this repository. Leave the root directory at the repository
-root, leave the build command blank, and set the output directory to
-`showcase`. [Cloudflare Pages build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+```sh
+git subtree push --prefix=showcase https://github.com/NANInithin/build.git main
+```
 
-Attach `build.naninithin.me` in the Pages project's custom domains. At the DNS
-provider, add a CNAME for `build` pointing to the project's `pages.dev`
-hostname. For the AgentMilieu redirect, attach `agentmilieu.naninithin.me` to
-the same project and replace its existing A record with a CNAME to that Pages
-hostname after confirming the directory and project page load. The Pages
-worker in `showcase/_worker.js` serves the directory and redirects the
-AgentMilieu hostname to its project page.
-[Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
-[Pages worker setup](https://developers.cloudflare.com/pages/functions/advanced-mode/)
+The Builds repository publishes from the root of `main`. Its `CNAME` sets
+the custom domain, and the DNS record for `build` points to
+`naninithin.github.io.`.
+[GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
