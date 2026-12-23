@@ -23,7 +23,7 @@
 
     <header class="site-header" id="site-header">
         <div class="site-header__inner">
-            <a href="#hero" class="site-header__brand">
+            <a href="#portfolio" class="site-header__brand">
                 <img src="https://naninithin.me/Assets/77537690.png" alt="" class="site-header__logo" width="32" height="32">
                 <span class="site-header__name">Nithin Sai Kumar <span class="site-header__name--dim">Kopparapu</span></span>
             </a>
@@ -61,96 +61,13 @@
         </div>
     </header>
 
-    <nav class="nav-neural" aria-label="Section navigation">
-        <svg class="nav-neural__svg" viewBox="0 0 50 320" xmlns="http://www.w3.org/2000/svg">
-            <path class="nav-neural__connection" d="M25 32 C40 60, 10 85, 25 112"/>
-            <path class="nav-neural__connection" d="M25 112 C10 140, 40 165, 25 192"/>
-            <path class="nav-neural__connection" d="M25 192 C40 220, 10 245, 25 252"/>
-            <path class="nav-neural__connection" d="M25 252 C10 270, 40 285, 25 292"/>
-            <line class="nav-neural__connection" x1="25" y1="32" x2="8" y2="72" opacity="0.3"/>
-            <line class="nav-neural__connection" x1="25" y1="112" x2="42" y2="152" opacity="0.3"/>
-            <line class="nav-neural__connection" x1="25" y1="192" x2="8" y2="222" opacity="0.3"/>
-            <line class="nav-neural__connection" x1="25" y1="252" x2="42" y2="272" opacity="0.3"/>
-            <circle cx="8" cy="72" r="2" fill="var(--border-light)" opacity="0.4"/>
-            <circle cx="42" cy="152" r="2" fill="var(--border-light)" opacity="0.4"/>
-            <circle cx="8" cy="222" r="2" fill="var(--border-light)" opacity="0.4"/>
-            <circle cx="42" cy="272" r="2" fill="var(--border-light)" opacity="0.4"/>
-
-            <g class="nav-neural__group active-group">
-                <a class="nav-neural__node active" href="#hero" aria-label="Home" aria-current="location">
-                    <circle class="node-pulse" cx="25" cy="32" r="12"/>
-                    <circle class="node-core" cx="25" cy="32" r="5.5"/>
-                </a>
-                <text class="nav-neural__label" x="-2" y="35" aria-hidden="true">Home</text>
-            </g>
-            <g class="nav-neural__group">
-                <a class="nav-neural__node" href="#portfolio" aria-label="Projects">
-                    <circle class="node-pulse" cx="25" cy="112" r="12"/>
-                    <circle class="node-core" cx="25" cy="112" r="5.5"/>
-                </a>
-                <text class="nav-neural__label" x="-2" y="115" aria-hidden="true">Projects</text>
-            </g>
-            <g class="nav-neural__group">
-                <a class="nav-neural__node" href="#demos" aria-label="Demos">
-                    <circle class="node-pulse" cx="25" cy="192" r="12"/>
-                    <circle class="node-core" cx="25" cy="192" r="5.5"/>
-                </a>
-                <text class="nav-neural__label" x="-2" y="195" aria-hidden="true">Demos</text>
-            </g>
-            <g class="nav-neural__group">
-                <a class="nav-neural__node" href="https://naninithin.me/" aria-label="About" target="_blank" rel="noopener">
-                    <circle class="node-pulse" cx="25" cy="252" r="12"/>
-                    <circle class="node-core" cx="25" cy="252" r="5.5"/>
-                </a>
-                <text class="nav-neural__label" x="-2" y="255" aria-hidden="true">About</text>
-            </g>
-            <g class="nav-neural__group">
-                <a class="nav-neural__node" href="https://naninithin.me/#contact" aria-label="Contact" target="_blank" rel="noopener">
-                    <circle class="node-pulse" cx="25" cy="292" r="12"/>
-                    <circle class="node-core" cx="25" cy="292" r="5.5"/>
-                </a>
-                <text class="nav-neural__label" x="-2" y="295" aria-hidden="true">Contact</text>
-            </g>
-        </svg>
-    </nav>
-
-
-    <main id="app">
-        <section id="hero" class="section" aria-labelledby="hero-heading">
-            <div class="hero__content">
-                <div class="hero__status hero-enter hero-enter--1">
-                    <span class="tag tag--accent">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        &nbsp; AI Engineering &amp; Open Source
-                    </span>
-                </div>
-                <h1 id="hero-heading" class="hero__headline hero-enter hero-enter--2">
-                    <span class="gradient-text">Building Intelligent</span><br>
-                    Systems That See
-                </h1>
-                <p class="hero__sub hero-enter hero-enter--3">
-                    Tools, demos, and open models<br>
-                    From quantizing language models to dictation and job applications
-                </p>
-            </div>
-            <a href="#portfolio" class="hero__scroll-hint" aria-label="Scroll to projects">
-                <span>scroll</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M12 5v14M5 12l7 7 7-7"/>
-                </svg>
-            </a>
-        </section>
-
-        <section id="portfolio" class="section" aria-labelledby="portfolio-heading">
-            <div class="section__inner">
-                <span class="section__label">// Projects &amp; Research</span>
-                <h2 id="portfolio-heading" class="section__title">AI &amp; <span class="gradient-text">Deep Learning</span> Portfolio</h2>
-                <p class="section__desc">Research, deployments, and experiments across the full AI stack.</p>
-
+    <main id="portfolio" class="section">
+        <div class="section__inner">
+            <h1 class="visually-hidden">Builds</h1>
             <section id="tools" class="portfolio__category" aria-labelledby="tools-heading">
                 <div class="portfolio__category-header">
                     <span class="portfolio__category-number" aria-hidden="true">01</span>
-                    <h3 id="tools-heading" class="portfolio__category-title">AI Engineering &amp; Tools</h3>
+                    <h2 id="tools-heading" class="portfolio__category-title">AI Engineering &amp; Tools</h2>
                     <span class="portfolio__category-line" aria-hidden="true"></span>
                 </div>
                 <div class="portfolio__grid">
@@ -286,7 +203,7 @@
             <section id="demos" class="portfolio__category" aria-labelledby="demos-heading">
                 <div class="portfolio__category-header">
                     <span class="portfolio__category-number" aria-hidden="true">02</span>
-                    <h3 id="demos-heading" class="portfolio__category-title">Demos &amp; Releases</h3>
+                    <h2 id="demos-heading" class="portfolio__category-title">Demos &amp; Releases</h2>
                     <span class="portfolio__category-line" aria-hidden="true"></span>
                 </div>
                 <div class="portfolio__grid">
@@ -410,8 +327,7 @@
                     </article>
                 </div>
             </section>
-            </div>
-        </section>
+        </div>
     </main>
 </body>
 </html>

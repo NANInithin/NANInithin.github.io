@@ -47,37 +47,25 @@ document.addEventListener("keydown", event => {
     }
 });
 
-const sectionLinks = [...document.querySelectorAll('.nav-neural__node[href^="#"]')].map(link => ({
-    link,
-    section: document.getElementById(link.getAttribute("href").slice(1)),
-}));
-const headerLinks = nav.querySelectorAll('.site-header__link[href^="#"]');
-const sectionConnections = document.querySelectorAll(".nav-neural__svg > path");
-let currentSection;
+const projectsLink = nav.querySelector('[href="#portfolio"]');
+const demosLink = nav.querySelector('[href="#demos"]');
+const demos = document.getElementById("demos");
 
 function updateHeader() {
     header.classList.toggle("header--scrolled", window.scrollY > 60);
 
-    const active = sectionLinks.findLast(({ section }) => section.getBoundingClientRect().top <= window.innerHeight * 0.4);
-    if (!active || active === currentSection) return;
-
-    currentSection = active;
-    for (const item of sectionLinks) {
-        const selected = item === active;
-        item.link.classList.toggle("active", selected);
-        item.link.parentElement.classList.toggle("active-group", selected);
-        if (selected) item.link.setAttribute("aria-current", "location");
-        else item.link.removeAttribute("aria-current");
-    }
-    for (const link of headerLinks) {
-        link.classList.toggle("active", link.hash === "#" + active.section.id);
-    }
-    sectionConnections.forEach((connection, index) => {
-        connection.classList.toggle("active", sectionLinks[index] === active);
-    });
+    const pageHeight = document.documentElement.scrollHeight;
+    const fitsInViewport = pageHeight <= window.innerHeight;
+    const atBottom = !fitsInViewport && window.scrollY + window.innerHeight >= pageHeight - 1;
+    const showingDemos = atBottom
+        || demos.getBoundingClientRect().top <= window.innerHeight * 0.4
+        || (fitsInViewport && window.location.hash === "#demos");
+    projectsLink.classList.toggle("active", !showingDemos);
+    demosLink.classList.toggle("active", showingDemos);
 }
 
 window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("hashchange", updateHeader);
 updateHeader();
 
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
