@@ -52,7 +52,7 @@ const demosLink = nav.querySelector('[href="#demos"]');
 const demos = document.getElementById("demos");
 
 function updateHeader() {
-    header.classList.toggle("header--scrolled", window.scrollY > 60);
+    header.classList.toggle("header--scrolled", window.scrollY > 40);
 
     const pageHeight = document.documentElement.scrollHeight;
     const fitsInViewport = pageHeight <= window.innerHeight;
@@ -67,19 +67,3 @@ function updateHeader() {
 window.addEventListener("scroll", updateHeader, { passive: true });
 window.addEventListener("hashchange", updateHeader);
 updateHeader();
-
-const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-if (!motionPreference.matches) {
-    const canvas = document.querySelector("#particles-canvas");
-
-    try {
-        const { ParticleSystem } = await import("./particles.js");
-        if (!motionPreference.matches) {
-            const particles = new ParticleSystem(canvas);
-            motionPreference.addEventListener("change", () => particles.destroy(), { once: true });
-        }
-    } catch (error) {
-        // The gallery remains available in browsers without WebGL.
-        canvas.hidden = true;
-    }
-}
