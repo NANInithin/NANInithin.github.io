@@ -72,8 +72,8 @@ export class ParticleSystem {
                 uTime: { value: 0 },
                 uMouse: { value: new THREE.Vector2(0, 0) },
                 uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
-                uAccentColor: { value: new THREE.Color('#f5d547') },
-                uSecondaryColor: { value: new THREE.Color('#22d3ee') }
+                uAccentColor: { value: new THREE.Color('#244e92') },
+                uSecondaryColor: { value: new THREE.Color('#8c9cb3') }
             },
             vertexShader: `
                 uniform float uTime;
@@ -117,7 +117,7 @@ export class ParticleSystem {
 
                     // Varyings
                     float depth = clamp(-mvPosition.z / 60.0, 0.0, 1.0);
-                    vAlpha = (1.0 - depth) * 0.6 + 0.1;
+                    vAlpha = (1.0 - depth) * 0.24 + 0.04;
                     vColorMix = sin(aPhase * 3.0 + uTime * 0.2) * 0.5 + 0.5;
                 }
             `,
@@ -145,7 +145,7 @@ export class ParticleSystem {
             `,
             transparent: true,
             depthWrite: false,
-            blending: THREE.AdditiveBlending
+            blending: THREE.NormalBlending
         });
 
         this.particles = new THREE.Points(geometry, material);
@@ -161,10 +161,10 @@ export class ParticleSystem {
         lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
 
         const lineMaterial = new THREE.LineBasicMaterial({
-            color: 0x1a2a4a,
+            color: 0xcfd5de,
             transparent: true,
-            opacity: 0.15,
-            blending: THREE.AdditiveBlending,
+            opacity: 0.35,
+            blending: THREE.NormalBlending,
             depthWrite: false
         });
 
